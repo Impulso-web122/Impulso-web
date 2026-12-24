@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chatbot de preguntas frecuentes | Demostración de CREA DIGITAL</title>
+  <meta name="description" content="Ejemplo de chatbot con respuestas preparadas para una tienda ficticia.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+  <link rel="stylesheet" href="demo.css">
+  <style>
+    body{background:#E4EFD9;color:#1D3320;display:flex;flex-direction:column}
+    main{flex:1;width:100%;max-width:720px;margin:auto;padding:28px 20px 40px;display:flex;flex-direction:column}
+    h1{font-size:clamp(1.875rem,5vw,2.75rem);line-height:1.05;font-stretch:115%;letter-spacing:-.02em}
+    header p{margin-top:6px}
+    #chat{flex:1;display:flex;flex-direction:column;gap:12px;margin:24px 0;min-height:260px}
+    #chat p{max-width:82%;padding:12px 16px;border-radius:16px 16px 16px 4px;background:#fff;align-self:flex-start;overflow-wrap:anywhere}
+    #chat .yo{align-self:flex-end;background:#2E6B3A;color:#fff;border-radius:16px 16px 4px 16px}
+    .r{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+    .r button{min-height:44px;padding:8px 16px;border:1.5px solid #2E6B3A;border-radius:24px;background:none;font-weight:600}
+    form{display:flex;gap:8px}
+    input{flex:1;min-width:0;min-height:50px;padding:10px 16px;border:1.5px solid #6D8A6F;border-radius:10px;background:#fff}
+    form button{padding:0 22px;border:0;border-radius:10px;background:#2E6B3A;color:#fff;font-weight:700}
+    :focus-visible{outline:3px solid #E58A2B;outline-offset:2px}
+  </style>
+</head>
+<body>
+  <div class="aviso"><span>Demostración: negocio ficticio</span><a href="../index.html#portafolio-proyectos">Volver a CREA DIGITAL</a></div>
+  <main>
+    <header><h1>Vivero Hoja Verde</h1><p>Asistente con respuestas preparadas</p></header>
+    <div id="chat" role="log" aria-label="Conversación"></div>
+    <div class="r"></div>
+    <form><input aria-label="Escribe tu pregunta" placeholder="Escribe tu pregunta" maxlength="200" autocomplete="off"><button>Enviar</button></form>
+  </main>
+  <script>
+    const temas = [
+      ["¿Cuál es el horario?", ["horario", "hora", "abre", "abiert", "cierra", "domingo"], "Abrimos de lunes a sábado, de 9:00 a 18:00. Los domingos descansamos."],
+      ["¿Hacen envíos?", ["envio", "envia", "domicilio", "entrega", "llev"], "Sí, enviamos dentro de la ciudad en 1 o 2 días. El coste depende de la zona."],
+      ["¿Cómo puedo pagar?", ["pag", "tarjeta", "efectivo", "transfer"], "Puedes pagar en efectivo, con tarjeta en la tienda o por transferencia."],
+      ["¿Cada cuánto riego mi planta?", ["rieg", "regar", "agua", "cuid"], "Comprueba la tierra con el dedo: si los primeros 2 cm están secos, toca regar."]
+    ];
+    const chat = document.querySelector("#chat"), f = document.querySelector("form"), campo = f.querySelector("input");
+    const decir = (t, yo) => { const p = document.createElement("p"); p.textContent = t; if (yo) p.className = "yo"; chat.append(p); return p; };
+    const limpio = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    function preguntar(t, mover = true) {
+      decir(t, true);
+      const tema = temas.find(x => x[0] === t) || temas.find(x => x[1].some(c => limpio(t).split(/[^a-z0-9]+/).some(w => w.startsWith(c))));
+      const p = decir(tema ? tema[2] : "No tengo una respuesta preparada para eso. En un proyecto real, aquí verías un botón para hablar con el negocio.");
+      if (mover) p.scrollIntoView({ block: "center" });
+    }
+    temas.forEach(t => { const b = document.createElement("button"); b.type = "button"; b.textContent = t[0]; b.onclick = () => preguntar(t[0]); document.querySelector(".r").append(b); });
+    f.addEventListener("submit", e => { e.preventDefault(); const t = campo.value.trim(); if (t) { preguntar(t); campo.value = ""; } });
+    decir("¡Hola! Soy el asistente del vivero. ¿En qué puedo ayudarte?");
+    preguntar("¿Hacen envíos?", false);
+  </script>
+</body>
+</html>

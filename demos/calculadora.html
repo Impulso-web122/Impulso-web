@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora de pintura | Demostración de CREA DIGITAL</title>
+  <meta name="description" content="Ejemplo de calculadora personalizada para presupuestar pintura.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+  <link rel="stylesheet" href="demo.css">
+  <style>
+    body{background:#DCE9F7;color:#12263F}
+    main{max-width:1000px;margin:auto;padding:40px 22px 72px}
+    h1{font-size:clamp(2.125rem,5vw,3.375rem);line-height:1.04;font-stretch:115%;font-weight:780;letter-spacing:-.025em;max-width:15em}
+    .g{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;margin-top:32px}
+    form{display:grid;grid-template-columns:1fr 1fr;gap:20px;background:#fff;padding:28px;border-radius:14px}
+    label{font-weight:650}
+    input{display:block;width:100%;min-height:50px;margin-top:6px;padding:10px 14px;border:1.5px solid #7E93AD;border-radius:8px}
+    input:focus{outline:3px solid #2F6FDE;outline-offset:0}
+    output{display:flex;flex-direction:column;justify-content:center;gap:18px;background:#2455B8;color:#fff;padding:28px;border-radius:14px}
+    output div span{display:block}output strong{display:block;font-size:2.75rem;line-height:1.05;font-stretch:112%}
+    .nota{margin-top:18px;max-width:60ch}
+    @media(max-width:700px){.g{grid-template-columns:minmax(0,1fr)}form{padding:20px;gap:16px}}
+  </style>
+</head>
+<body>
+  <div class="aviso"><span>Demostración: negocio ficticio</span><a href="../index.html#portafolio-proyectos">Volver a CREA DIGITAL</a></div>
+  <main>
+    <h1>¿Cuánta pintura necesita tu habitación?</h1>
+    <div class="g">
+      <form>
+        <label>Largo (m)<input name="largo" type="number" min="0" step="0.1" value="4.5"></label>
+        <label>Ancho (m)<input name="ancho" type="number" min="0" step="0.1" value="3.5"></label>
+        <label>Alto (m)<input name="alto" type="number" min="0" step="0.1" value="2.6"></label>
+        <label>Manos de pintura<input name="manos" type="number" min="1" step="1" value="2"></label>
+        <label>Puertas y ventanas (m²)<input name="huecos" type="number" min="0" step="0.1" value="3.5"></label>
+        <label>Precio por litro ($)<input name="precio" type="number" min="0" step="0.5" value="8"></label>
+      </form>
+      <output aria-live="polite"></output>
+    </div>
+    <p class="nota">Cálculo para las cuatro paredes, con un rendimiento de 10 m² por litro y mano. Los litros se redondean hacia arriba.</p>
+  </main>
+  <script>
+    const f = document.querySelector("form"), o = document.querySelector("output");
+    const n = v => v.toLocaleString("es", { maximumFractionDigits: 1 });
+    function calcular() {
+      const v = Object.fromEntries([...new FormData(f)].map(([k, x]) => [k, Math.max(0, parseFloat(x) || 0)]));
+      const area = Math.max(0, 2 * (v.largo + v.ancho) * v.alto - v.huecos);
+      const litros = Math.ceil(+(area * v.manos / 10).toFixed(6));
+      o.innerHTML = `<div><span>Superficie</span><strong>${n(area)} m²</strong></div><div><span>Pintura necesaria</span><strong>${litros} L</strong></div><div><span>Coste aproximado</span><strong>$${n(litros * v.precio)}</strong></div>`;
+    }
+    f.addEventListener("input", calcular); f.addEventListener("submit", e => e.preventDefault()); calcular();
+  </script>
+</body>
+</html>

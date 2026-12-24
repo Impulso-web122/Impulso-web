@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reservas para barbería | Demostración de CREA DIGITAL</title>
+  <meta name="description" content="Ejemplo de sistema básico de reservas para una barbería ficticia.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+  <link rel="stylesheet" href="demo.css">
+  <style>
+    body{background:#16302B;color:#F2F0E6}
+    main{max-width:1040px;margin:auto;padding:36px 22px 72px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px 56px;align-items:start}
+    h1{font-size:clamp(2.5rem,6vw,4.25rem);line-height:.98;font-stretch:125%;font-weight:800;letter-spacing:-.03em}
+    header p{margin-top:16px;color:#BFD0C6;font-size:1.125rem}
+    form,.listo{background:#F2F0E6;color:#16302B;border-radius:14px;padding:26px}
+    fieldset{border:0;padding:0;margin:0 0 22px;min-width:0}
+    legend,label.t{display:block;font-weight:700;margin-bottom:8px;padding:0}
+    .op{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border:1.5px solid #9DB0A5;border-radius:8px;cursor:pointer}
+    .op+.op{margin-top:8px}
+    .op:has(:checked),.h:has(:checked){background:#16302B;color:#fff;border-color:#16302B}
+    .op:has(:focus-visible),.h:has(:focus-visible),button:focus-visible,input:focus-visible{outline:3px solid #E2703A;outline-offset:2px}
+    .op input,.h input{position:absolute;opacity:0}
+    .horas{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+    .h{padding:10px 4px;text-align:center;border:1.5px solid #9DB0A5;border-radius:8px;cursor:pointer}
+    .in{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid #6F877B;border-radius:8px;background:#fff;margin-bottom:22px}
+    button{width:100%;min-height:50px;border:0;border-radius:8px;background:#E2703A;color:#1B120C;font-weight:750}
+    #error{color:#9A2A12;font-weight:600;margin-bottom:12px}
+    pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;background:#fff;border-radius:8px;padding:16px;margin:16px 0}
+    @media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}}
+  </style>
+</head>
+<body>
+  <div class="aviso"><span>Demostración: negocio ficticio</span><a href="../index.html#portafolio-proyectos">Volver a CREA DIGITAL</a></div>
+  <main>
+    <header><h1>Barbería Navaja Fina</h1><p>Elige tu servicio, dinos cuándo te viene bien y te confirmamos la cita.</p></header>
+    <form novalidate>
+      <fieldset><legend>Servicio</legend>
+        <label class="op"><input type="radio" name="servicio" value="Corte de cabello" checked><span>Corte de cabello</span><span>$10</span></label>
+        <label class="op"><input type="radio" name="servicio" value="Arreglo de barba"><span>Arreglo de barba</span><span>$7</span></label>
+        <label class="op"><input type="radio" name="servicio" value="Corte y barba"><span>Corte y barba</span><span>$15</span></label>
+      </fieldset>
+      <fieldset><legend>Hora solicitada</legend><div class="horas"></div></fieldset>
+      <label class="t" for="fecha">Fecha solicitada</label><input class="in" id="fecha" name="fecha" type="date" required>
+      <label class="t" for="nombre">Tu nombre</label><input class="in" id="nombre" name="nombre" autocomplete="name" maxlength="80" required>
+      <p id="error" role="alert"></p>
+      <button>Solicitar cita</button>
+    </form>
+    <div class="listo" tabindex="-1" hidden><h2>Solicitud preparada</h2><p>En un proyecto real, este mensaje se abriría en el WhatsApp del negocio. Aquí no se envía nada.</p><pre></pre><button type="button">Hacer otra solicitud</button></div>
+  </main>
+  <script>
+    const f = document.querySelector("form"), listo = document.querySelector(".listo"), error = document.querySelector("#error");
+    document.querySelector(".horas").innerHTML = ["9:00","10:00","11:00","12:00","15:00","16:00","17:00","18:00"].map((h, i) => `<label class="h"><input type="radio" name="hora" value="${h}" ${i === 1 ? "checked" : ""}>${h}</label>`).join("");
+    const hoy = new Date(); const iso = new Date(hoy - hoy.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    f.fecha.min = iso;
+    f.addEventListener("submit", e => {
+      e.preventDefault();
+      const falla = !f.fecha.value ? [f.fecha, "Elige una fecha."] : f.fecha.value < iso ? [f.fecha, "Elige una fecha a partir de hoy."] : !f.nombre.value.trim() ? [f.nombre, "Escribe tu nombre."] : null;
+      error.textContent = falla ? falla[1] : "";
+      if (falla) return falla[0].focus();
+      const fecha = new Date(f.fecha.value + "T12:00").toLocaleDateString("es", { weekday: "long", day: "numeric", month: "long" });
+      listo.querySelector("pre").textContent = `Hola, quiero solicitar una cita.\nServicio: ${f.servicio.value}\nFecha: ${fecha}\nHora: ${f.hora.value}\nNombre: ${f.nombre.value.trim()}`;
+      f.hidden = true; listo.hidden = false; listo.focus();
+    });
+    listo.querySelector("button").onclick = () => { listo.hidden = true; f.hidden = false; };
+  </script>
+</body>
+</html>

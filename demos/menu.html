@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menú digital | Demostración de CREA DIGITAL</title>
+  <meta name="description" content="Ejemplo de menú digital para una cafetería ficticia.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Young+Serif&display=swap">
+  <link rel="stylesheet" href="demo.css">
+  <style>
+    body{background:#F7E9DC;color:#43211A}
+    main{max-width:940px;margin:auto;padding:36px 22px 72px}
+    h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.05}
+    h1{font-size:clamp(2.75rem,9vw,5.5rem);color:#B23A21}
+    header p{margin-top:12px;max-width:32em}
+    .filtros{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 34px}
+    .filtros button{min-height:44px;padding:8px 18px;border:1.5px solid #B23A21;border-radius:30px;background:none;font-weight:600}
+    .filtros [aria-pressed=true]{background:#B23A21;color:#fff}
+    :focus-visible{outline:3px solid #43211A;outline-offset:2px}
+    .carta{columns:2 330px;column-gap:56px}
+    section{break-inside:avoid;margin-bottom:36px}
+    h2{font-size:1.75rem;margin-bottom:8px}
+    li{padding:13px 0;border-top:1px solid #D9B8A2}
+    li div{display:flex;justify-content:space-between;gap:16px;font-weight:700;font-size:1.0625rem}
+    li p{color:#734A3D}
+  </style>
+</head>
+<body>
+  <div class="aviso"><span>Demostración: negocio ficticio</span><a href="../index.html#portafolio-proyectos">Volver a CREA DIGITAL</a></div>
+  <main>
+    <header><h1>Café de la Esquina</h1><p>Café recién molido, pan del día y algo dulce para acompañar.</p></header>
+    <div class="filtros" role="group" aria-label="Filtrar el menú"></div>
+    <div class="carta"></div>
+  </main>
+  <script>
+    const menu = {
+      "Bebidas": [["Café con leche","Doble carga y leche cremosa","2.50"],["Chocolate caliente","Cacao intenso y canela","3.00"],["Té helado de limón","Preparado cada mañana","2.25"],["Jugo de naranja","Exprimido al momento","2.75"]],
+      "Desayunos": [["Tostada de aguacate","Pan de masa madre, limón y semillas","5.50"],["Huevos al gusto","Con pan tostado y ensalada","6.00"],["Yogur con fruta","Granola de la casa y miel","4.50"]],
+      "Postres": [["Tarta de queso","Con salsa de frutos rojos","4.00"],["Bizcocho de zanahoria","Nueces y crema suave","3.75"],["Galleta de avena","Con trozos de chocolate","1.75"]]
+    };
+    const carta = document.querySelector(".carta"), filtros = document.querySelector(".filtros");
+    function pintar(sel) {
+      carta.innerHTML = Object.entries(menu).filter(([c]) => sel === "Todo" || c === sel).map(([c, ps]) =>
+        `<section><h2>${c}</h2><ul>${ps.map(p => `<li><div><span>${p[0]}</span><span>$${p[2]}</span></div><p>${p[1]}</p></li>`).join("")}</ul></section>`).join("");
+      filtros.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.textContent === sel));
+    }
+    ["Todo", ...Object.keys(menu)].forEach(c => { const b = document.createElement("button"); b.type = "button"; b.textContent = c; b.onclick = () => pintar(c); filtros.append(b); });
+    pintar("Todo");
+  </script>
+</body>
+</html>

@@ -35,7 +35,7 @@
   $$("[data-marca]").forEach(function (el) {
     if (config[el.dataset.marca]) el.textContent = config[el.dataset.marca];
   });
-  if (config.dominio) {
+  if (config.dominio && !$("link[rel=canonical]")) {
     var canonica = crear("link");
     canonica.rel = "canonical";
     canonica.href = "https://" + config.dominio.replace(/^https?:\/\/|\/+$/g, "") + "/";

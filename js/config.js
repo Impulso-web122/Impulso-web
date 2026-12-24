@@ -21,7 +21,7 @@ window.CREA_CONFIG = {
   // { nombre: "Instagram", url: "https://..." }
   redes: [],
 
-  // PENDIENTE: dirección definitiva, sin https://. Completa también las
-  // líneas marcadas como PENDIENTE en la cabecera de index.html.
-  dominio: ""
+  // Dirección publicada, sin https://. Si cambia, actualiza también las
+  // líneas de la dirección en la cabecera de index.html.
+  dominio: "impulso-web.alonsozorteodos.workers.dev"
 };

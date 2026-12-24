@@ -16,9 +16,9 @@ Sitio estático: no necesita instalación ni compilación.
 
 En `index.html`, cada precio de servicio aparece en su tarjeta, en la tabla de precios y en la lista del formulario. Cambia los tres. El precio de partida también se menciona en la portada.
 
-## Publicar en Cloudflare Pages
+## Publicar cambios
 
-Sube esta carpeta tal cual, sin comando de compilación. Al tener dominio, escríbelo en `js/config.js` y completa las líneas marcadas como `PENDIENTE` en la cabecera de `index.html`.
+La web está en Cloudflare Workers y se publica sola con cada `git push` a `main`. `wrangler.jsonc` contiene la configuración y `.assetsignore` lo que no debe verse en la web.
 
 ## Verlo en tu computadora
 

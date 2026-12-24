@@ -1,0 +1,7 @@
+{
+  // Publica esta carpeta como sitio estático en Cloudflare Workers.
+  // "name" debe coincidir con el nombre del proyecto en Cloudflare.
+  "name": "impulso-web",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./" }
+}

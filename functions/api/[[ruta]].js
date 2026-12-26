@@ -60,7 +60,8 @@ function json(datos, estado = 200, cabeceras = {}) {
 /* ---------- Entrada ---------- */
 export async function onRequest({ request, env }) {
   try {
-    if (!env.DB || !claveValida(env)) throw new Aviso(503, "Las reseñas todavía no están configuradas.");
+    const falta = loQueFalta(env);
+    if (falta) throw new Aviso(503, "Las reseñas todavía no están configuradas. " + falta);
     if (request.method !== "GET") comprobarOrigen(request);
     try {
       return await atender(request, env);
@@ -187,7 +188,15 @@ async function eliminar(env, id) {
 }
 
 /* ---------- Sesión ---------- */
-function claveValida(env) { return typeof env.CLAVE_ADMIN === "string" && env.CLAVE_ADMIN.length >= 12; }
+// Dice qué dato falta en Cloudflare, sin mostrar nunca su contenido
+function loQueFalta(env) {
+  const f = [];
+  if (!env.DB) f.push("Falta conectar la base de datos con el nombre DB.");
+  else if (typeof env.DB.prepare !== "function") f.push("DB debe ser un enlace a una base de datos D1, no una variable de texto.");
+  if (!env.CLAVE_ADMIN) f.push("Falta el secreto CLAVE_ADMIN.");
+  else if (typeof env.CLAVE_ADMIN !== "string" || env.CLAVE_ADMIN.length < 12) f.push("CLAVE_ADMIN debe tener al menos 12 caracteres.");
+  return f.join(" ");
+}
 
 async function entrar(request, env) {
   const { clave } = await leerJson(request);

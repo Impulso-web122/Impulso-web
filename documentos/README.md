@@ -75,7 +75,7 @@ La contraseña solo vive en Cloudflare. No la escribas en ningún archivo del pr
 
 | Qué ves | Qué significa |
 |---|---|
-| «Las opiniones no están disponibles» | Falta `DB` o `CLAVE_ADMIN`, la contraseña tiene menos de 12 caracteres, o no se publicó de nuevo |
+| «Las opiniones no están disponibles» | Falta `DB` o `CLAVE_ADMIN`, la contraseña tiene menos de 12 caracteres, o no se publicó de nuevo. Abre `/admin/`: ahí se indica cuál es el problema |
 | «Demasiados intentos» en el panel | Espera 15 minutos |
 
 ## Publicar

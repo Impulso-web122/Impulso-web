@@ -2,4 +2,5 @@
 Thumbs.db
 desktop.ini
 .wrangler/
+.dev.vars
 node_modules/

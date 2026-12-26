@@ -1,0 +1,14 @@
+# Direcciones antiguas de las demostraciones
+/demos/menu /demos/menu-digital/ 301
+/demos/menu.html /demos/menu-digital/ 301
+/demos/reservas /demos/sistema-reservas/ 301
+/demos/reservas.html /demos/sistema-reservas/ 301
+/demos/calculadora.html /demos/calculadora/ 301
+/demos/chatbot.html /demos/chatbot/ 301
+/demos/portafolio.html /demos/portafolio/ 301
+
+# Archivos internos que no deben verse en la web
+/documentos/* / 302
+/wrangler.jsonc / 302
+/.assetsignore / 302
+/.gitignore / 302

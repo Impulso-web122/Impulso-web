@@ -75,9 +75,10 @@
     mostrarError(formulario.elements.servicio, "");
   });
 
-  /* ---------- Portafolio ---------- */
+  /* ---------- Portafolio (tipo "real") y demostraciones (tipo "demo") ---------- */
   var nombres = { web: "Páginas web", herramientas: "Herramientas", aplicaciones: "Aplicaciones", chatbots: "Chatbots" };
-  var proyectos = window.CREA_PROYECTOS || [];
+  var todos = window.CREA_PROYECTOS || [];
+  var proyectos = todos.filter(function (p) { return p.tipo === "real"; });
   var galeria = $("#galeria"), filtros = $("#filtros");
 
   function tarjetaProyecto(p) {
@@ -103,7 +104,7 @@
     art.appendChild(crear("h3", "", p.titulo));
     art.appendChild(crear("p", "", p.descripcion));
     if (p.enlace) {
-      var a = crear("a", "enlace", p.tipo === "real" ? "Visitar proyecto" : "Probar demostración");
+      var a = crear("a", p.tipo === "real" ? "enlace" : "boton boton-marino", p.tipo === "real" ? "Visitar proyecto" : "Probar ejemplo");
       a.href = p.enlace;
       a.setAttribute("aria-label", a.textContent + ": " + p.titulo);
       if (/^https?:/.test(p.enlace)) { a.target = "_blank"; a.rel = "noopener"; }
@@ -125,7 +126,26 @@
     b.addEventListener("click", function () { pintar(c); });
     filtros.appendChild(b);
   });
+  filtros.hidden = proyectos.length < 4;   // con pocos proyectos, filtrar no aporta nada
   pintar("todos");
+  $("#galeria-demos").replaceChildren.apply($("#galeria-demos"), todos.filter(function (p) { return p.tipo === "demo"; }).map(tarjetaProyecto));
+
+  /* ---------- Marca en el menú la sección que se está viendo ---------- */
+  var enlaces = $$("a", menu);
+  var secciones = enlaces.map(function (a) { return $(a.getAttribute("href")); });
+  function marcarSeccion() {
+    var y = innerHeight * .35, actual = 0;
+    secciones.forEach(function (s, i) { if (s.getBoundingClientRect().top <= y) actual = i; });
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) actual = enlaces.length - 1;
+    enlaces.forEach(function (a, i) { if (i === actual) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+  }
+  var pendiente = false;
+  addEventListener("scroll", function () {
+    if (pendiente) return;
+    pendiente = true;
+    requestAnimationFrame(function () { pendiente = false; marcarSeccion(); });
+  }, { passive: true });
+  marcarSeccion();
 
   /* ---------- Formulario ---------- */
   function mostrarError(campo, mensaje) {

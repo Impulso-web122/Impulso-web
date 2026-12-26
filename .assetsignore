@@ -2,7 +2,8 @@
 .gitignore
 .assetsignore
 .wrangler
+.dev.vars
 wrangler.jsonc
 node_modules
-README.md
-DATOS_PENDIENTES.md
+documentos
+functions

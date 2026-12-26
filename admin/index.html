@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel de reseñas | CREA DIGITAL</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/assets/iconos/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/estilos.css">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body class="admin">
+  <header class="cabecera">
+    <div class="contenedor">
+      <a class="logo" href="/">CREA DIGITAL</a>
+      <button class="boton boton-claro" id="salir" type="button" hidden>Cerrar sesión</button>
+    </div>
+  </header>
+  <main class="contenedor">
+    <h1>Reseñas</h1>
+    <p id="aviso" role="status"></p>
+    <form class="panel" id="acceso" hidden>
+      <div class="campo">
+        <label for="clave">Contraseña de administración</label>
+        <input id="clave" type="password" autocomplete="current-password" required>
+      </div>
+      <button class="boton boton-marino" type="submit">Entrar</button>
+    </form>
+    <div id="gestion" hidden>
+      <div class="filtros" id="estados" role="group" aria-label="Estado de las reseñas"></div>
+      <div id="lista"></div>
+    </div>
+    <noscript><p>Este panel necesita JavaScript.</p></noscript>
+  </main>
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

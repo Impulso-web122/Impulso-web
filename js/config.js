@@ -23,5 +23,5 @@ window.CREA_CONFIG = {
 
   // Dirección publicada, sin https://. Si cambia, actualiza también las
   // líneas de la dirección en la cabecera de index.html.
-  dominio: "impulso-web.alonsozorteodos.workers.dev"
+  dominio: "creadigital-rd.pages.dev"
 };

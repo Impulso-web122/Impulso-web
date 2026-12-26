@@ -1,0 +1,11 @@
+/* Panel de reseñas: solo lo que no está en css/estilos.css */
+.admin { background: var(--niebla); min-height: 100vh; }
+.admin .cabecera .contenedor { justify-content: space-between; }
+.admin main { padding-block: 40px 80px; max-width: 900px; }
+.admin h1 { font-size: 2.25rem; color: var(--marino); margin-bottom: 20px; }
+.admin #aviso:not(:empty) { margin-bottom: 20px; font-weight: 600; color: var(--marino); }
+.admin #acceso { max-width: 440px; }
+.admin .resena { margin-bottom: 16px; }
+.admin .resena .acciones { margin-top: 18px; }
+.admin .boton { min-height: 44px; padding: 8px 18px; }
+.admin .boton-peligro { border-color: var(--error); color: var(--error); }
